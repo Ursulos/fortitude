@@ -1,0 +1,37 @@
+/* Fortitude 019 : navigation native, accessible, sans dépendance JavaScript. */
+.sidebar{padding:24px 12px;width:244px}
+.sidebar > strong{display:block;padding:0 10px}
+.sidebar nav.nav-019{display:block;margin-top:25px}
+.sidebar .nav-home-019,.sidebar .nav-group-019 summary,.sidebar .nav-links-019 a{display:block;border-radius:3px;line-height:1.35}
+.sidebar .nav-home-019,.sidebar .nav-group-019 summary{padding:11px 12px;color:#e9eff0}
+.sidebar .nav-group-019 summary{list-style:none;cursor:pointer;position:relative;font-weight:600}
+.sidebar .nav-group-019 summary::-webkit-details-marker{display:none}
+.sidebar .nav-group-019 summary::after{content:'+';position:absolute;right:12px;color:#afbdc2;font-weight:400}
+.sidebar .nav-group-019[open] summary::after{content:'−'}
+.sidebar .nav-links-019{display:grid;gap:2px;padding:0 0 8px 8px}
+.sidebar .nav-links-019 a{padding:9px 10px;font-size:13px;color:#dce5e5;text-decoration:none}
+.sidebar .nav-links-019 a:hover,.sidebar .nav-home-019:hover,.sidebar .nav-group-019 summary:hover{background:#394853}
+.sidebar [aria-current="page"]{border-left:3px solid #a6cbc3;background:#354e53;color:#fff}
+.sidebar .nav-group-019 summary:focus-visible,.sidebar a:focus-visible,.mobile-all-019 summary:focus-visible{outline:2px solid #8cd2c2;outline-offset:2px}
+.filters-019{align-items:end}.filters-019 .field{min-width:190px}.filters-019 label{font-size:12px}
+.mobile-all-019{display:none}
+@media(max-width:700px){
+    .sidebar{display:none}
+    .mobile-all-019{display:block;position:fixed;right:12px;bottom:calc(81px + env(safe-area-inset-bottom));z-index:30;max-width:min(330px,92vw);font-size:14px}
+    .mobile-all-019 summary{list-style:none;cursor:pointer;border:1px solid #9aaab0;background:#263440;color:#fff;padding:10px 16px;border-radius:4px;min-height:44px}
+    .mobile-all-019 summary::-webkit-details-marker{display:none}
+    .mobile-all-019[open]{display:flex;flex-direction:column-reverse}
+    .mobile-all-019 nav{display:grid;gap:2px;overflow:auto;max-height:55vh;min-width:min(300px,86vw);background:#fff;border:1px solid #cad2d5;padding:12px;margin-bottom:6px;box-shadow:0 4px 14px #0002}
+    .mobile-all-019 nav a{color:#23313b;text-decoration:none;display:block;padding:9px 12px}
+    .mobile-all-019 nav .nav-group-019 summary{padding:10px 12px;cursor:pointer;font-weight:600}
+    .mobile-all-019 nav [aria-current="page"]{border-left:3px solid #286a65;background:#eaf2f0}
+    .mobile-all-019 nav .nav-links-019{padding-left:9px}
+    main{padding-bottom:150px}
+    .filters-019{align-items:stretch}
+    .filters-019 .field{width:100%}
+}
+
+.agence-edit-019 summary{cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.agence-form-019{display:grid;gap:8px;margin-top:10px;min-width:min(245px,75vw)}
+.agence-form-019 label{display:grid;gap:5px;font-size:12px}
+.agence-form-019 input,.agence-form-019 select{width:100%}

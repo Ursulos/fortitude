@@ -1,0 +1,40 @@
+/* Fortitude 019-C — Logos extraits de l'organigramme transmis par le groupe.
+ * Les images sont raster incrustées dans des SVG: PAS des originaux vectoriels.
+ * Les visuels sont des éléments de présentation, jamais une source de droits. */
+.fortitude-019b .brand-frame-019c,
+.fortitude-019b .logo-tile-019c,
+.fortitude-019b .top-logo-019c,
+.fortitude-019b .select-logo-019c{
+    display:grid;place-items:center;overflow:hidden;background:#121827;
+}
+.fortitude-019b .brand-frame-019c{border-color:#c6a35a;border-radius:11px}
+.fortitude-019b .brand-frame-019c img{width:41px;height:41px;object-fit:contain;display:block}
+.fortitude-019b .logo-tile-019c{background:#111827;box-shadow:0 0 0 1px #ffffff26;border-radius:9px}
+.fortitude-019b .logo-tile-019c img{width:36px;height:36px;object-fit:contain;display:block}
+.fortitude-019b .top-intro-wrap-019c{display:flex;align-items:center;gap:12px;min-width:0}
+.fortitude-019b .top-logo-019c{width:42px;height:42px;border-radius:10px;flex:0 0 42px;border:1px solid var(--brand-accent)}
+.fortitude-019b .top-logo-019c img{width:35px;height:35px;object-fit:contain;display:block}
+.fortitude-019b .societe-select-wrap-019c{display:flex;align-items:center;gap:8px}
+.fortitude-019b .select-logo-019c{width:34px;height:34px;flex:0 0 34px;border-radius:8px;border:1px solid #d9e1e8}
+.fortitude-019b .select-logo-019c img{display:block;width:29px;height:29px;object-fit:contain}
+.fortitude-019b .top-intro-wrap-019c .top-intro-019b strong{overflow-wrap:anywhere}
+.login-019c{background:radial-gradient(circle at 25% 10%,#25395a 0%,#0e1524 60%,#080e18 100%)}
+.login-019c .login-card{width:min(460px,94vw);border:1px solid #d6c7aa;padding:34px;border-radius:18px;box-shadow:0 28px 65px #0007}
+.login-019c .login-brand-019c{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.login-019c .login-mark-019c{display:grid;place-items:center;flex:0 0 88px;width:88px;height:88px;background:#131b2a;border-radius:15px;border:1px solid #bf9655}
+.login-019c .login-mark-019c img{width:82px;height:82px;object-fit:contain}
+.login-019c .login-brand-019c h1{font-size:19px;letter-spacing:.06em;margin:0 0 5px;color:#182332}
+.login-019c .login-brand-019c p{color:#657385;margin:0;font-size:12px;line-height:1.45}
+.login-019c .login-card button.primary{background:#a47a36;border-color:#a47a36}
+.login-019c .login-card :is(input,button):focus-visible{outline:3px solid #b48a43;outline-offset:2px}
+@media(max-width:700px){
+  .fortitude-019b .top-logo-019c{width:36px;height:36px;flex-basis:36px}
+  .fortitude-019b .top-logo-019c img{width:31px;height:31px}
+  .fortitude-019b .select-logo-019c{display:none}
+  .fortitude-019b .top-intro-wrap-019c{gap:8px}
+  .login-019c .login-card{padding:24px}
+  .login-019c .login-brand-019c{gap:12px}
+  .login-019c .login-mark-019c{width:70px;height:70px;flex-basis:70px}
+  .login-019c .login-mark-019c img{width:66px;height:66px}
+  .login-019c .login-brand-019c h1{font-size:16px}
+}

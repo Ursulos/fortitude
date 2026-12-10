@@ -1,0 +1,1 @@
+Fortitude 020J-B : corrige HTTP 500 Holding. Installer uniquement livraison_020jb_correctif_holding_500.md avec apply_patch.php.\n

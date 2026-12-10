@@ -1,0 +1,16 @@
+/* Fortitude 013 : complement au systeme de design existant, sans dependance externe. */
+.crm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.crm-stats>div{background:#f5f6f6;border:1px solid #dce0e2;padding:14px;display:flex;flex-direction:column;gap:6px}
+.crm-stats small{color:#4b5563}.crm-stats strong{font-size:1.55rem;font-variant-numeric:tabular-nums;color:#25313b}
+.crm-kanban{display:grid;grid-template-columns:repeat(5,minmax(155px,1fr));gap:10px;overflow:auto;padding-bottom:8px}
+.crm-column{border:1px solid #dce0e2;background:#f8f9f9;padding:12px;min-width:155px}
+.crm-column h3{font-size:.85rem;margin:0 0 14px}.crm-column h3 span{float:right;color:#6b7280}
+.crm-deal{display:flex;flex-direction:column;gap:8px;background:white;border:1px solid #dce0e2;color:#25313b;text-decoration:none;padding:12px;margin:7px 0}
+.crm-deal:hover,.crm-deal:focus{border-color:#355b79}.crm-deal small{color:#56636e;font-variant-numeric:tabular-nums}
+.crm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.crm-form{display:grid;gap:12px;max-width:680px}.crm-form label{display:grid;gap:5px;font-weight:600;font-size:.9rem}
+.crm-form input,.crm-form select,.crm-form textarea{width:100%;padding:9px 10px;border:1px solid #9ba7ae;border-radius:3px;background:white;color:#18232d}
+.crm-form textarea{min-height:76px}.crm-error{border-left:4px solid #b91c1c;background:#fff1f2;padding:12px;margin:12px 0}
+.crm-grid .detail-panel{min-width:0}.crm-grid .table-scroll{max-width:100%;overflow-x:auto}
+@media(max-width:900px){.crm-grid{grid-template-columns:1fr}.crm-kanban{grid-template-columns:repeat(5,minmax(185px,1fr))}}
+@media(max-width:440px){.crm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.crm-form input,.crm-form select,.crm-form button{min-height:44px}}

@@ -1,0 +1,13 @@
+/* Livraison 020-F : reprendre STRICTEMENT le dégradé de la sidebar 019-B.
+   La sidebar est volontairement laissée intacte : seul l'en-tête reprend le
+   MÊME background. La feuille 020-E n'est plus chargée par le layout.
+   Couleurs pilotées par la société active via --brand-ink, sans rouge ajouté. */
+.fortitude-020d .top {
+    background: linear-gradient(175deg,#141c2b 0%,var(--brand-ink) 96%);
+}
+/* Impression : conserver l'en-tête blanc et lisible. */
+@media print {
+    .fortitude-020d .top {
+        background: #fff !important;
+    }
+}

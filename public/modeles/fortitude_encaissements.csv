@@ -1,0 +1,2 @@
+date_encaissement;numero_facture;reference;montant;statut;mode_paiement;observations
+2026-10-15;EX-FACT-2026-001;EX-PAIEMENT-2026-001;40000.00;credite;virement;Exemple fictif

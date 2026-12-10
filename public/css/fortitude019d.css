@@ -1,0 +1,161 @@
+/* Fortitude 019-D — espace de travail sobre, modulé par société.
+   La barre latérale 019-C est conservée. Aucun fond externe ni dépendance réseau. */
+.fortitude-019d {
+  --work-canvas: #f2ede6;
+  --work-surface: #fffefa;
+  --work-border: #ddd7cf;
+  --work-muted: #626a71;
+  --work-ink: #192736;
+  --brand-action: #75561c;
+  --work-shadow: 0 3px 15px rgba(30, 34, 38, .035);
+  background: var(--work-canvas);
+  color: var(--work-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fortitude-019d.theme-nexora { --brand-action:#693095; }
+.fortitude-019d.theme-argos { --brand-action:#075a82; }
+.fortitude-019d.theme-aegis { --brand-action:#962138; }
+.fortitude-019d.theme-sentinel { --brand-action:#795718; }
+.fortitude-019d.theme-asteria { --brand-action:#255578; }
+.fortitude-019d.theme-aurion { --brand-action:#1e653e; }
+.fortitude-019d .shell { background: var(--work-canvas); }
+.fortitude-019d .main { min-width:0; }
+.fortitude-019d .top {
+  background: #fffefa;
+  border-top: 3px solid var(--brand-accent);
+  border-bottom:1px solid var(--work-border);
+  box-shadow:none;
+}
+.fortitude-019d main {
+  width:100%;
+  max-width:1510px;
+  padding:28px clamp(16px, 3vw, 42px) 70px;
+}
+.fortitude-019d .top-intro-019b strong { color:var(--work-ink); }
+.fortitude-019d .top .actions select,
+.fortitude-019d .top .logout-019b { border:1px solid var(--work-border); background:#fff; }
+.fortitude-019d h1 { letter-spacing:-.035em; color:var(--work-ink); }
+.fortitude-019d h1::after { display:none; }
+.fortitude-019d h2 { letter-spacing:-.015em; color:var(--work-ink); }
+.fortitude-019d a { color:var(--brand-action); }
+.fortitude-019d .sidebar a,
+.fortitude-019d .sidebar summary,
+.fortitude-019d .brand-019b { color:#dfe7ef; }
+.fortitude-019d button.primary,
+.fortitude-019d .button-link.primary,
+.fortitude-019d a.primary { background:var(--brand-action); border-color:var(--brand-action); color:#fff; }
+.fortitude-019d :is(a,button,input,select,textarea,summary):focus-visible {
+  outline:2px solid var(--brand-action); outline-offset:3px;
+}
+.fortitude-019d :is(.form-panel,.detail-panel,.table-scroll,.finance-filters,.finance-totals article,.metrics article,.holding-panel,.recouvrement-form) {
+  background:var(--work-surface); border:1px solid var(--work-border); border-radius:8px; box-shadow:var(--work-shadow);
+}
+.fortitude-019d :is(.form-panel,.detail-panel) { padding:24px; }
+.fortitude-019d :is(.metrics article,.finance-totals article) { border-top:1px solid var(--work-border); }
+.fortitude-019d :is(.metrics article,.finance-totals article):first-child { border-top:3px solid var(--brand-accent); }
+.fortitude-019d th { background:#f4f0ea; color:#344250; font-weight:700; }
+.fortitude-019d td { background:#fffefa; }
+.fortitude-019d tbody tr:hover td { background:#f8f5ef; }
+.fortitude-019d th,.fortitude-019d td { border-color:#e8e2d9; }
+.fortitude-019d .button-link { background:#fffefa; color:#283849; border-color:var(--work-border); border-radius:6px; }
+.fortitude-019d .button-link:hover { background:#f4f0ea; }
+.fortitude-019d :is(input,textarea,select) { border-color:#cfc8bf; }
+.fortitude-019d .muted,.fortitude-019d .finance-totals span { color:var(--work-muted); }
+.fortitude-019d .page-heading { margin-bottom:26px; }
+.fortitude-019d .page-heading h1 { margin-top:0; }
+.fortitude-019d .flash-success { border-radius:6px; }
+
+/* Identité : bandeau sobre, photographie et chiffres fictifs interdits. */
+.fortitude-019d .overview-hero-019d {
+  position:relative; overflow:hidden; display:flex; align-items:center; justify-content:space-between;
+  gap:26px; min-height:190px; padding:30px clamp(22px,3vw,40px); margin-bottom:18px;
+  background:var(--work-surface) url('/brands/019d/relief.svg') no-repeat right center;
+  border:1px solid var(--work-border); border-left:5px solid var(--brand-accent);
+  border-radius:9px; box-shadow:var(--work-shadow);
+}
+.fortitude-019d .overview-hero-copy-019d { position:relative; z-index:1; min-width:0; max-width:780px; }
+.fortitude-019d .eyebrow-019d {
+  margin:0 0 9px; color:var(--brand-action); font-size:10px; font-weight:800;
+  text-transform:uppercase; letter-spacing:.13em;
+}
+.fortitude-019d .eyebrow-019d span { color:#b6aea4; padding:0 8px; }
+.fortitude-019d .overview-hero-019d h1 { font-size:clamp(23px,2.4vw,34px); line-height:1.17; margin:0 0 11px; }
+.fortitude-019d .overview-hero-copy-019d > p:not(.eyebrow-019d) { margin:0 0 17px; color:#55616c; font-size:14px; line-height:1.55; }
+.fortitude-019d .overview-company-019d { color:#64707b; font-size:12px; }
+.fortitude-019d .overview-company-019d strong { color:var(--work-ink); }
+.fortitude-019d .overview-hero-mark-019d {
+  position:relative; flex:0 0 122px; width:122px; height:122px; padding:12px;
+  display:grid; place-items:center; border-radius:17px; background:var(--brand-ink);
+  border:1px solid var(--brand-accent); box-shadow:0 3px 12px rgba(0,0,0,.08);
+}
+.fortitude-019d .overview-hero-mark-019d img { display:block;width:100%;height:100%;object-fit:contain; }
+
+/* KPI financiers existants. Aucun chiffre calculé par le CSS ou ce tableau de bord. */
+.fortitude-019d .dashboard-kpis-019d { display:grid; grid-template-columns:repeat(4,minmax(0,1fr));gap:14px; margin:0 0 20px; }
+.fortitude-019d .kpi-card-019d {
+  min-width:0; display:flex; gap:14px; align-items:flex-start; padding:20px 17px;
+  border:1px solid var(--work-border); border-radius:8px; background:var(--work-surface);
+  box-shadow:var(--work-shadow);
+}
+.fortitude-019d .kpi-icon-019d { display:grid;place-items:center;flex:0 0 39px;width:39px;height:39px;border-radius:7px;color:var(--brand-action);background:var(--brand-soft); }
+.fortitude-019d .kpi-icon-019d .icon-019b {width:20px;height:20px;}
+.fortitude-019d .kpi-copy-019d {display:grid;gap:8px;min-width:0;}
+.fortitude-019d .kpi-copy-019d > span {color:#4e5b66;font-size:12px;font-weight:650;}
+.fortitude-019d .kpi-copy-019d strong {color:var(--work-ink);font-size:clamp(18px,1.8vw,25px);font-weight:800;line-height:1.15;overflow-wrap:anywhere;}
+.fortitude-019d .kpi-copy-019d .kpi-money-019d {font-size:clamp(16px,1.55vw,22px);}
+.fortitude-019d .kpi-copy-019d small {color:#68727b;font-size:11px;line-height:1.45;}
+.fortitude-019d .kpi-caution-019d .kpi-icon-019d {color:#94532a;background:#fcf0e1;}
+.fortitude-019d .dashboard-workspace-019d {display:grid;grid-template-columns:minmax(0,1.9fr) minmax(255px,1fr);gap:18px;align-items:start;}
+.fortitude-019d .workspace-panel-019d,
+.fortitude-019d .workspace-aside-019d,
+.fortitude-019d .dashboard-utility-019d {background:var(--work-surface);border:1px solid var(--work-border);border-radius:8px;box-shadow:var(--work-shadow);padding:22px;}
+.fortitude-019d .workspace-heading-019d {display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:15px;}
+.fortitude-019d .workspace-heading-019d h2,.fortitude-019d .workspace-aside-019d h2 {font-size:18px;margin:0;}
+.fortitude-019d .workspace-hint-019d {font-size:11px;color:#75808a;white-space:nowrap;}
+.fortitude-019d .workspace-links-019d {display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.fortitude-019d .workspace-link-019d {display:flex;align-items:center;gap:12px;min-width:0;padding:14px 12px;border:1px solid #e5dfd6;border-radius:6px;background:#fdfbf8;text-decoration:none;color:var(--work-ink);}
+.fortitude-019d .workspace-link-019d:hover {background:var(--brand-soft);border-color:#c9c0b4;}
+.fortitude-019d .workspace-link-icon-019d {display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;color:var(--brand-action);}
+.fortitude-019d .workspace-link-icon-019d .icon-019b {width:21px;height:21px;}
+.fortitude-019d .workspace-link-copy-019d {min-width:0;display:grid;gap:4px;}
+.fortitude-019d .workspace-link-copy-019d strong {font-size:12.5px;font-weight:750;}
+.fortitude-019d .workspace-link-copy-019d small {color:#63707a;font-size:11px;line-height:1.4;}
+.fortitude-019d .workspace-link-chevron-019d {margin-left:auto;color:#88919a;font-size:20px;}
+.fortitude-019d .workspace-aside-019d dl {margin:16px 0 0;}
+.fortitude-019d .workspace-aside-019d dl div {display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eee9e2;}
+.fortitude-019d .workspace-aside-019d dt {font-size:12px;margin:0;color:#69747e;font-weight:500;}
+.fortitude-019d .workspace-aside-019d dd {font-size:12px;margin:0;text-align:right;font-weight:700;color:#283849;overflow-wrap:anywhere;}
+.fortitude-019d .workspace-aside-note-019d {margin:17px 0 0;font-size:11px;line-height:1.55;color:#737e88;}
+.fortitude-019d .dashboard-utility-019d {margin-top:18px;}
+.fortitude-019d .dashboard-utility-019d .heading-actions {display:flex;gap:9px;}
+.fortitude-019d .dashboard-utility-019d .button-link {font-size:12px;}
+
+@media(max-width:1200px) {
+  .fortitude-019d .dashboard-kpis-019d {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:920px) {
+  .fortitude-019d .dashboard-workspace-019d {grid-template-columns:1fr;}
+}
+@media(max-width:700px) {
+  .fortitude-019d main {padding:18px 14px 155px;}
+  .fortitude-019d .overview-hero-019d {padding:20px;min-height:0;}
+  .fortitude-019d .overview-hero-mark-019d {width:68px;height:68px;flex-basis:68px;padding:5px;border-radius:9px;}
+  .fortitude-019d .overview-hero-019d h1 {font-size:23px;}
+  .fortitude-019d .dashboard-kpis-019d {grid-template-columns:1fr 1fr;gap:9px;}
+  .fortitude-019d .kpi-card-019d {padding:13px;display:block;}
+  .fortitude-019d .kpi-icon-019d {margin-bottom:10px;}
+  .fortitude-019d .kpi-copy-019d strong {font-size:18px;}
+  .fortitude-019d .workspace-links-019d {grid-template-columns:1fr;}
+  .fortitude-019d .workspace-panel-019d,.fortitude-019d .workspace-aside-019d,.fortitude-019d .dashboard-utility-019d {padding:17px;}
+  .fortitude-019d .workspace-hint-019d {display:none;}
+  .fortitude-019d .top {border-top-width:2px;}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .fortitude-019d .workspace-link-019d {transition:background-color .12s ease,border-color .12s ease;}
+}
+@media print {
+  .fortitude-019d .sidebar,.fortitude-019d .mobile-nav,.fortitude-019d .mobile-all-019,.fortitude-019d .top .actions {display:none!important;}
+  .fortitude-019d .main {width:100%;}
+  .fortitude-019d .shell,.fortitude-019d main {background:#fff;}
+  .fortitude-019d .overview-hero-019d,.fortitude-019d .kpi-card-019d {box-shadow:none;}
+}

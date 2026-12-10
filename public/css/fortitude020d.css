@@ -1,0 +1,138 @@
+/* Livraison 020-D — réduction des marques répétées et en-tête sombre.
+   Design applicatif, pas de dépendance CDN. Respecte la sidebar 019, le fond 019-D
+   et les palettes métier 019-B. Feuille chargée après les styles précédents. */
+
+.fortitude-020d {
+    --top-bg:#202a36;
+    --top-border:#384656;
+    --top-control:#2d3a48;
+    --top-text:#f5f7fa;
+    --top-muted:#c0cad5;
+}
+/* Variantes sombres subtiles : la marque s'exprime principalement par l'accent. */
+.fortitude-020d.theme-nexora  { --top-bg:#2c2939; --top-border:#444057; --top-control:#3a354a; }
+.fortitude-020d.theme-argos   { --top-bg:#20323d; --top-border:#38515c; --top-control:#2c414d; }
+.fortitude-020d.theme-aegis   { --top-bg:#292a35; --top-border:#484452; --top-control:#393a47; }
+.fortitude-020d.theme-sentinel{ --top-bg:#302d28; --top-border:#504a3d; --top-control:#423d33; }
+.fortitude-020d.theme-asteria { --top-bg:#253240; --top-border:#405264; --top-control:#334354; }
+.fortitude-020d.theme-aurion  { --top-bg:#25342e; --top-border:#415249; --top-control:#35473e; }
+.fortitude-020d.theme-holding { --top-bg:#222c3c; --top-border:#465263; --top-control:#303c4c; }
+
+/* Identité Fortitude textuelle + une seule marque société dans la sidebar. */
+.fortitude-020d .sidebar .brand-019b {
+    padding-top:8px;
+    padding-bottom:18px;
+    margin:0 9px 12px;
+    border-bottom:1px solid rgba(255,255,255,.14);
+    border-radius:0;
+}
+.fortitude-020d .sidebar .brand-word-019b {
+    font-size:16px;
+    line-height:1.2;
+    letter-spacing:.14em;
+}
+.fortitude-020d .sidebar .brand-word-019b small { color:#c7d2df; }
+
+/* En-tête bleu-charbon : contraste net sans dégradés, texte clair. */
+.fortitude-020d .top {
+    background:var(--top-bg);
+    color:var(--top-text);
+    border-top:3px solid var(--brand-accent);
+    border-bottom:1px solid var(--top-border);
+    box-shadow:none;
+    min-height:84px;
+}
+.fortitude-020d .top .top-intro-019b strong {
+    color:var(--top-text);
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:.01em;
+}
+.fortitude-020d .top .top-label-019b {
+    color:var(--top-muted);
+    font-weight:650;
+    letter-spacing:.12em;
+}
+.fortitude-020d .top .top-intro-wrap-019c { min-width:0; }
+.fortitude-020d .top .actions { display:flex; align-items:center; gap:12px; }
+.fortitude-020d .top .societe-select-wrap-019c {
+    gap:9px;
+    border:1px solid var(--top-border);
+    border-radius:8px;
+    background:var(--top-control);
+    padding:4px 7px 4px 5px;
+    min-width:0;
+}
+.fortitude-020d .top .select-logo-019c {
+    width:34px;
+    height:34px;
+    flex:0 0 34px;
+    border-radius:6px;
+    background:#111923;
+    border:1px solid rgba(255,255,255,.16);
+}
+.fortitude-020d .top .actions select {
+    color:var(--top-text);
+    background:transparent;
+    border:0;
+    box-shadow:none;
+    min-height:34px;
+    padding:6px 22px 6px 4px;
+    max-width:240px;
+    text-overflow:ellipsis;
+    cursor:pointer;
+}
+.fortitude-020d .top .actions select option { background:var(--top-bg); color:var(--top-text); }
+.fortitude-020d .top .actions select:focus-visible,
+.fortitude-020d .top .logout-019b:focus-visible {
+    outline:2px solid #f4d28b;
+    outline-offset:3px;
+}
+.fortitude-020d .top .logout-019b {
+    background:transparent;
+    color:var(--top-text);
+    border:1px solid var(--top-border);
+    border-radius:8px;
+    min-height:44px;
+    padding:10px 13px;
+    font-weight:600;
+}
+.fortitude-020d .top .logout-019b:hover { background:rgba(255,255,255,.10); }
+.fortitude-020d .top .logout-019b .icon-019b { color:var(--top-muted); }
+
+/* Tableau de bord : pas de troisième emblème, la photographie et les chiffres
+   préexistants restent intacts. L'espace texte gagne en lisibilité. */
+.fortitude-020d .overview-hero-copy-019d { max-width:900px; }
+.fortitude-020d .overview-hero-019d { justify-content:flex-start; }
+
+@media(max-width:850px) {
+    .fortitude-020d .top { gap:14px; }
+    .fortitude-020d .top .actions { gap:10px; }
+    .fortitude-020d .top .actions select { max-width:min(42vw,240px); }
+}
+@media(max-width:700px) {
+    .fortitude-020d .top { padding:12px 14px; min-height:auto; }
+    .fortitude-020d .top .actions { width:100%; }
+    /* 019-C masque le logo du sélecteur sur mobile : le restaurer ici. */
+    .fortitude-020d .top .select-logo-019c {
+        display:grid;
+        width:30px;
+        height:30px;
+        flex-basis:30px;
+    }
+    .fortitude-020d .top .select-logo-019c img { width:26px; height:26px; }
+    .fortitude-020d .top .actions select { max-width:min(48vw,240px); min-width:0; }
+    .fortitude-020d .top .logout-019b { padding:9px 11px; }
+    .fortitude-020d .top .logout-019b span { display:none; }
+    .fortitude-020d .top .logout-019b .icon-019b { margin:0; }
+}
+@media print {
+    .fortitude-020d .top {
+        color:#192736;
+        background:#fff;
+        border-bottom:1px solid #bbb;
+        border-top:0;
+    }
+    .fortitude-020d .top .top-intro-019b strong { color:#192736; }
+    .fortitude-020d .top .top-label-019b { color:#55616b; }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd" bootstrap="vendor/autoload.php" colors="true">
+  <testsuites><testsuite name="Fortitude 020-JB — graphiques Holding et regression 020-J">
+    <file>tests/Unit/GraphiquesDecisionnels020JTest.php</file>
+    <file>tests/Unit/HoldingGraphiques020JBTest.php</file>
+  </testsuite></testsuites>
+</phpunit>

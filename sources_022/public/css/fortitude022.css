@@ -1,0 +1,18 @@
+/* Administration sobre des modules et habilitations restrictives. */
+.m22-page{max-width:1200px;margin:auto;padding:25px 20px 60px;color:#253346}
+.m22-page h1{font-size:1.65rem;margin:0 0 8px;font-weight:760}
+.m22-note{color:#59687b;font-size:.91rem;line-height:1.55}
+.m22-panel{background:#fff;border:1px solid #dde2e7;border-radius:9px;padding:18px;margin-top:17px}
+.m22-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:10px;margin-top:14px}
+.m22-row{border:1px solid #e1e6eb;border-radius:7px;padding:13px}
+.m22-row strong{display:block;font-size:.91rem;min-height:35px}
+.m22-row form{display:flex;gap:9px;align-items:center;justify-content:space-between;margin-top:9px}
+.m22-page button{border:1px solid #233852;background:#243e61;color:#fff;border-radius:6px;padding:8px 12px;cursor:pointer}
+.m22-page select{border:1px solid #ccd5dc;border-radius:6px;padding:8px;background:#fff;color:#253346;max-width:100%}
+.m22-page details{border:1px solid #e0e5ea;border-radius:7px;margin:8px 0;padding:12px}
+.m22-page summary{cursor:pointer;font-weight:650}
+.m22-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.9rem}
+.m22-table td,.m22-table th{border-bottom:1px solid #e9ecef;padding:10px;text-align:left}
+.m22-table th{color:#607083;font-size:.78rem;text-transform:uppercase;letter-spacing:.025em}
+.m22-table form{display:flex;gap:8px;align-items:center}
+@media(max-width:720px){.m22-table th:nth-child(2),.m22-table td:nth-child(2){display:none}.m22-page{padding:16px 10px}.m22-table form{flex-wrap:wrap}}

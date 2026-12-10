@@ -1,0 +1,33 @@
+/* Livraison 020 — Centre d'importation : interface neutre, accents de la société. */
+.import020 { display:grid; gap:22px; max-width:1300px; }
+.import020-eyebrow { color:var(--brand-accent,#7b6545); font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; margin:0 0 5px; }
+.import020-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr); gap:18px; align-items:start; }
+.import020-panel { background:#fffdf9; border:1px solid #e5ded1; border-radius:10px; padding:22px; }
+.import020-panel h2 { font-size:19px; margin:0 0 12px; letter-spacing:-.02em; }
+.import020-panel h3 { font-size:15px; margin:20px 0 8px; }
+.import020-panel .field { margin:0 0 16px; }
+.import020-panel input[type=file], .import020-panel select { width:100%; min-height:42px; border:1px solid #cfc7ba; background:#fff; color:#19283c; border-radius:5px; padding:9px; }
+.import020-panel .btn-primary { background:var(--brand-accent,#9c824e); color:white; border:0; border-radius:5px; padding:11px 16px; min-height:42px; cursor:pointer; }
+.import020-help ol { padding-left:22px; line-height:1.7; }
+.import020-help p { font-size:14px; line-height:1.6; }
+.import020-modeles { border-top:1px solid #e5ded1; margin-top:20px; padding-top:4px; display:flex; flex-wrap:wrap; gap:10px 20px; }
+.import020-modeles h3 { width:100%; margin-bottom:0; }
+.import020-modeles a, .import020-actions a { color:var(--brand-ink,#17314c); text-decoration:underline; text-underline-offset:3px; }
+.import020-maprow { display:grid; grid-template-columns:minmax(160px,1fr) minmax(210px,1.4fr); gap:16px; align-items:center; padding:9px 0; border-bottom:1px solid #eee8de; }
+.import020-maprow label { font-size:14px; font-weight:600; }
+.import020-required { font-size:10px; color:#8b4229; padding-left:5px; font-weight:500; }
+.import020-actions { display:flex; flex-wrap:wrap; align-items:center; gap:20px; margin-top:18px; }
+.import020-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.import020-stat { background:#fffdf9; border:1px solid #e5ded1; border-radius:7px; padding:17px; display:grid; gap:5px; }
+.import020-stat span { color:#647080; font-size:13px; }
+.import020-stat strong { font-size:27px; font-variant-numeric:tabular-nums; }
+.import020-warn strong { color:#9d3b22; }
+.import020-tablewrap { overflow-x:auto; }
+.import020-tablewrap table { width:100%; border-collapse:collapse; font-size:13px; }
+.import020-tablewrap th { text-align:left; border-bottom:1px solid #d8d0c3; padding:10px; white-space:nowrap; }
+.import020-tablewrap td { padding:10px; border-bottom:1px solid #ece6db; }
+.import020-number { text-align:right; font-variant-numeric:tabular-nums; }
+.import020-confirm { display:flex; gap:12px; align-items:flex-start; margin-bottom:15px; font-size:14px; }
+.import020-confirm input { width:18px; height:18px; accent-color:var(--brand-accent,#9c824e); }
+@media (max-width:860px) { .import020-grid { grid-template-columns:1fr; } .import020-panel { padding:15px; } }
+@media (max-width:570px) { .import020-maprow { grid-template-columns:1fr; gap:4px; } .import020-stats { grid-template-columns:1fr; } }

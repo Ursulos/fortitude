@@ -1,0 +1,39 @@
+/* 020-J : graphiques décisionnels sans décoration intrusive ni ruban. */
+.fortitude-019d .ft-chart-card-020j,
+.fortitude-019d .ft-chart-fold-020j {
+  background: var(--work-surface,#fffefa);
+  border: 1px solid var(--work-border,#ded8d0);
+  border-radius: 8px;
+  box-shadow: none;
+  margin: 14px 0;
+  min-width: 0;
+}
+.fortitude-019d .ft-chart-card-020j { padding: 20px 22px 15px; }
+.fortitude-019d .ft-chart-head-020j { display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:13px; }
+.fortitude-019d .ft-chart-head-020j h2 { font-size:17px;line-height:1.35;color:var(--work-ink,#243140);margin:0 0 4px;font-weight:700; }
+.fortitude-019d .ft-chart-head-020j p,.fortitude-019d .ft-chart-intro-020j { font-size:12px;color:#526274;margin:0;line-height:1.6; }
+.fortitude-019d .ft-chart-intro-020j { margin-bottom:12px; }
+.fortitude-019d .ft-chart-unit-020j {font-size:11px;font-weight:700;color:#526274;background:#f1eee9;padding:5px 8px;border-radius:4px;}
+.fortitude-019d .ft-chart-020j { width:100%; max-width:100%; overflow:hidden; min-height:100px; color:#526274;font-size:12px; }
+.fortitude-019d .ft-chart-020j svg { display:block;width:100%;height:auto;max-height:350px;overflow:visible; }
+.fortitude-019d .ft-chart-020j .ft-grid-020j {stroke:#e6e3df;stroke-width:1;}
+.fortitude-019d .ft-chart-020j .ft-axis-020j {fill:#536172;font-size:11px;}
+.fortitude-019d .ft-chart-020j .ft-line-primary-020j {stroke:var(--brand-accent,#3a5779);}
+.fortitude-019d .ft-chart-020j .ft-line-secondary-020j {stroke:#8b94a1;stroke-dasharray:6 4;}
+.fortitude-019d .ft-chart-020j .ft-dot-primary-020j,.fortitude-019d .ft-chart-020j .ft-bar-020j {fill:var(--brand-accent,#3a5779);}
+.fortitude-019d .ft-chart-020j .ft-dot-secondary-020j {fill:#8b94a1;}
+.fortitude-019d .ft-chart-legend-020j {display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin-top:5px;font-size:12px;color:#415063;}
+.fortitude-019d .ft-chart-legend-020j span {display:inline-flex;align-items:center;gap:7px;}
+.fortitude-019d .ft-chart-legend-020j i {width:18px;height:3px;background:var(--brand-accent,#3a5779);display:block;border-radius:2px;}
+.fortitude-019d .ft-chart-legend-020j span:nth-child(2) i {background:#8b94a1;}
+.fortitude-019d .ft-chart-table-toggle-020j {margin-top:10px;border-top:1px solid var(--work-border,#ded8d0);padding-top:10px;}
+.fortitude-019d .ft-chart-table-toggle-020j > summary {cursor:pointer;font-size:12px;font-weight:600;color:#425469;padding:5px 0;}
+.fortitude-019d .ft-chart-table-toggle-020j .table-scroll {margin-top:10px;box-shadow:none;}
+.fortitude-019d .ft-chart-fold-020j > .ft-accordion-summary-020h {font-size:14px;}
+.fortitude-019d .ft-chart-empty-020j {padding:35px 10px;text-align:center;color:#526274;}
+@media(max-width:640px){
+ .fortitude-019d .ft-chart-card-020j {padding:14px 12px;}
+ .fortitude-019d .ft-chart-head-020j h2 {font-size:15px;}
+ .fortitude-019d .ft-chart-unit-020j {font-size:10px;}
+ .fortitude-019d .ft-chart-020j .ft-axis-020j {font-size:12px;}
+}

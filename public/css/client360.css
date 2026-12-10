@@ -1,0 +1,7 @@
+/* Livraison 012 : fiche client 360. */
+.crm360-wide{max-width:none}.crm360-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.crm360-record{padding:14px 0;border-top:1px solid var(--line)}.crm360-record p{margin:7px 0;overflow-wrap:anywhere}
+.crm360-new{padding:13px 0;border-top:1px solid var(--line)}details summary{cursor:pointer;font-weight:600;padding:9px 0}
+.crm360-form{display:grid;gap:11px;margin:10px 0 16px}.crm360-form label{display:grid;gap:5px;font-weight:600}
+.crm360-form input,.crm360-form select,.crm360-form textarea{width:100%;min-width:0}.crm360-form button{justify-self:start}
+@media(max-width:850px){.crm360-grid{grid-template-columns:1fr}}

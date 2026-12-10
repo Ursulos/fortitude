@@ -1,0 +1,136 @@
+/* Fortitude 020-H — interface métier sobre, progressive.
+   Couleurs et dégradés du chrome 020-G inchangés.
+   Aucun changement des états métier, messages d'erreur, droits ou calculs. */
+
+/* Suppression explicite des accents décoratifs : pas de liseré gauche du bandeau,
+   pas de mini-ruban en haut des KPI, y compris sur les anciens écrans V2. */
+.fortitude-019d .overview-hero-019d {
+  border: 1px solid var(--work-border);
+  border-left: 1px solid var(--work-border);
+  background-image: none;
+  box-shadow: none;
+}
+.fortitude-019d :is(.metrics article,.finance-totals article),
+.fortitude-019d :is(.metrics article,.finance-totals article):first-child,
+.fortitude-019d .finance-totals .total-primary,
+.fortitude-019d .kpi-card-019d,
+.fortitude-019d .import020-stat,
+.fortitude-019d .import020-panel {
+  border: 1px solid var(--work-border);
+  border-top: 1px solid var(--work-border);
+  border-left: 1px solid var(--work-border);
+  box-shadow: none;
+}
+.fortitude-019d .holding-coverage {
+  border-left: 1px solid var(--work-border);
+  border: 1px solid var(--work-border);
+  background: var(--work-surface);
+  border-radius: 7px;
+}
+.fortitude-019d :is(.workspace-panel-019d,.workspace-aside-019d,.dashboard-utility-019d,
+                    .form-panel,.detail-panel,.holding-panel,.recouvrement-form,
+                    .finance-filters,.table-scroll) {
+  box-shadow: none;
+  border-color: var(--work-border);
+}
+/* Conserver les bordures significatives : erreurs, statuts, bouton actif de navigation,
+   contrôles et focus. Elles expriment un état, pas une décoration. */
+
+/* Accordions natifs HTML : clavier, lecteur d'écran, sans dépendance JS. */
+.fortitude-019d .ft-accordion-020h {
+  display: block;
+  min-width: 0;
+  background: var(--work-surface, #fffefa);
+  border: 1px solid var(--work-border, #ded8d0);
+  border-radius: 8px;
+  box-shadow: none;
+}
+.fortitude-019d .ft-accordion-020h > .ft-accordion-summary-020h {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  margin: 0;
+  cursor: pointer;
+  color: var(--work-ink, #243140);
+  font-weight: 700;
+  font-size: 16px;
+  list-style: none;
+  user-select: none;
+}
+.fortitude-019d .ft-accordion-020h > summary::-webkit-details-marker { display: none; }
+.fortitude-019d .ft-accordion-020h > .ft-accordion-summary-020h::after {
+  content: '+';
+  flex-shrink: 0;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 400;
+  color: #526274;
+}
+.fortitude-019d .ft-accordion-020h[open] > .ft-accordion-summary-020h::after { content: '−'; }
+.fortitude-019d .ft-accordion-020h[open] > .ft-accordion-summary-020h {
+  border-bottom: 1px solid var(--work-border, #ded8d0);
+}
+.fortitude-019d .ft-accordion-020h > .ft-accordion-body-020h { padding: 16px 18px 18px; }
+.fortitude-019d .ft-accordion-020h > summary:focus-visible,
+.fortitude-019d .ft-minidetails-020h > summary:focus-visible { outline-offset: 3px; }
+.fortitude-019d .ft-accordion-020h > summary small {
+  color: #526274;
+  background: #f1eee9;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  margin-inline-start: auto;
+}
+
+/* Le tableau de bord : chiffres et raccourcis restent visibles, sections secondaires repliées. */
+.fortitude-019d .dashboard-utility-019d.ft-accordion-020h { padding: 0; margin-top: 14px; }
+.fortitude-019d .workspace-aside-019d.ft-accordion-020h { padding: 0; }
+.fortitude-019d .dashboard-utility-019d.ft-accordion-020h .heading-actions { flex-wrap: wrap; }
+.fortitude-019d .workspace-aside-019d.ft-accordion-020h dl { margin-top: 0; }
+.fortitude-019d .ft-filters-020h { margin: 0 0 16px; }
+.fortitude-019d .ft-filters-020h .search { margin: 0; }
+.fortitude-019d .ft-filters-020h > .ft-accordion-body-020h { padding-top: 12px; }
+.fortitude-019d .form-panel.ft-accordion-020h { max-width: 900px; padding: 0; }
+.fortitude-019d .form-panel.ft-accordion-020h form { display: grid; gap: 16px; }
+.fortitude-019d .import020-grid > .ft-accordion-020h { align-self:start; }
+.fortitude-019d .import020-panel.ft-accordion-020h { padding: 0; }
+.fortitude-019d .import020-panel.ft-accordion-020h .ft-accordion-body-020h { padding: 16px 20px; }
+.fortitude-019d .import020-panel.ft-accordion-020h .import020-tablewrap { max-width:100%; }
+.fortitude-019d .ft-minidetails-020h {
+  display:block;
+  border-top: 1px solid var(--work-border, #ded8d0);
+  padding-top: 12px;
+  margin-top: 18px;
+}
+.fortitude-019d .ft-minidetails-020h > summary {
+  cursor:pointer; font-size:13px; font-weight:700; color:var(--work-ink,#243140);
+}
+.fortitude-019d .ft-modeles-content-020h {
+  display:flex; flex-wrap:wrap; gap:10px 20px; padding:14px 0 6px;
+}
+
+/* Les longues tables de consultation conservent le lien de pagination existant.
+   Le mode étendu ne masque jamais les messages d'erreur ni les formulaires. */
+.ft-table-more-020h {
+  display:flex; justify-content:flex-end; gap:10px; align-items:center;
+  padding:10px 0 2px;
+}
+.ft-table-more-020h button {
+  padding:8px 13px; background:#fffefa; border:1px solid #d9d3c9;
+  border-radius:6px; color:#253649; font-weight:600; cursor:pointer;
+}
+.ft-table-more-020h button:hover { background:#f4f0ea; }
+.ft-table-more-020h span { font-size:12px; color:#5b6774; }
+@media(max-width:700px) {
+  .fortitude-019d .ft-accordion-020h > .ft-accordion-summary-020h { padding:14px; }
+  .fortitude-019d .ft-accordion-020h > .ft-accordion-body-020h { padding:14px; }
+  .ft-table-more-020h { flex-wrap:wrap; }
+}
+@media print {
+  .fortitude-019d .ft-accordion-020h:not([open]) > .ft-accordion-body-020h { display:block!important; }
+  .fortitude-019d .ft-minidetails-020h:not([open]) > .ft-modeles-content-020h { display:flex!important; }
+  .ft-table-reduced-020h[hidden] { display:table-row!important; }
+  .ft-table-more-020h { display:none!important; }
+}

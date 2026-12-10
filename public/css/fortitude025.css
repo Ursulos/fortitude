@@ -1,0 +1,43 @@
+/* Mandats de service. */
+.d25-page{max-width:1250px;margin:auto;padding:25px 20px 60px;color:#253346}
+.d25-page h1{font-size:1.65rem;margin:0 0 8px;font-weight:760}
+.d25-note{color:#59687b;font-size:.91rem;line-height:1.55}
+.d25-ok{background:#e8f5ec;border:1px solid #b9dcc4;border-radius:7px;padding:10px 13px}
+.d25-err{background:#fdecec;border:1px solid #f0bcbc;border-radius:7px;padding:8px 13px}
+.d25-err p{margin:4px 0}
+.d25-panel{background:#fff;border:1px solid #dde2e7;border-radius:9px;padding:18px;margin-top:17px}
+.d25-inline{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.d25-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end}
+.d25-form label{display:flex;flex-direction:column;gap:5px;font-size:.88rem;font-weight:600}
+.d25-wide{grid-column:1/-1}
+.d25-page input,.d25-page select{border:1px solid #ccd5dc;border-radius:6px;padding:8px;background:#fff;color:#253346;max-width:100%}
+.d25-page button{border:1px solid #233852;background:#243e61;color:#fff;border-radius:6px;padding:8px 12px;cursor:pointer}
+.d25-scroll{overflow-x:auto}
+.d25-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.9rem}
+.d25-table td,.d25-table th{border-bottom:1px solid #e9ecef;padding:10px;text-align:left}
+.d25-table th{color:#607083;font-size:.78rem;text-transform:uppercase;letter-spacing:.025em}
+.d25-table tfoot th{color:#253346;font-size:.9rem;border-top:2px solid #cfd6dd}
+
+.d25-revoque td:last-child{text-decoration:none}
+@media(max-width:720px){.d25-page{padding:16px 10px}}
+.d25-entete{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.d25-bouton{display:inline-block;border:1px solid #233852;background:#243e61;color:#fff;border-radius:6px;padding:8px 12px;text-decoration:none}
+.d25-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+.d25-kpis div{background:#fff;border:1px solid #dde2e7;border-radius:9px;padding:12px;display:flex;flex-direction:column;gap:3px}
+.d25-kpis span{font-size:.8rem;color:#607083}.d25-kpis strong{font-size:1.35rem}.d25-kpis small{color:#607083;font-size:.75rem}
+.d25-filtres{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+.d25-filtres label,.d25-bloc label{display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:600}
+.d25-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.d25-grille label,.d25-form label{display:flex;flex-direction:column;gap:5px;font-size:.88rem;font-weight:600}
+.d25-large{grid-column:1/-1}
+.d25-form textarea{border:1px solid #ccd5dc;border-radius:6px;padding:8px;width:100%;box-sizing:border-box}
+.d25-bloc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end;border-top:1px solid #e3e7ea;margin-top:14px;padding-top:12px}
+.d25-bloc h3{grid-column:1/-1;margin:0;font-size:1rem}
+.d25-case{flex-direction:row!important;align-items:center;font-weight:500!important}
+.d25-dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0}.d25-dl dt{color:#607083}.d25-dl dd{margin:0}
+.d25-pre{white-space:pre-wrap}
+.d25-actions{display:flex;gap:10px;flex-wrap:wrap}
+.d25-total{text-align:right;font-size:1.05rem}
+.d25-statut{display:inline-block;border-radius:12px;padding:2px 10px;font-size:.8rem;border:1px solid #c5ccd3;background:#f1f4f7}
+.d25-statut-envoye{background:#e6f0fb;border-color:#b6d0ef}.d25-statut-accepte{background:#e8f5ec;border-color:#b9dcc4}
+.d25-statut-refuse,.d25-statut-annule{background:#fdecec;border-color:#f0bcbc}.d25-statut-expire{background:#fff4e0;border-color:#f1d49a}

@@ -1,0 +1,51 @@
+/* FORTITUDE 020-G — continuité sans séparation sidebar / en-tête.
+   - Fond original de la sidebar 019-B INCHANGÉ.
+   - Départ de la topbar exactement bleu nuit (#141c2b) : raccord au haut de la sidebar.
+   - Fin de la topbar rouge sombre pour Aegis ; teinte sombre métier pour les autres.
+   - Une jonction sans bordure, ombre, ni bande colorée à l'angle commun.
+   La feuille 020-F cesse d'être chargée ; aucune action métier modifiée. */
+
+.fortitude-020d {
+    --topbar-middle: #243044;
+    --topbar-end: #394359;
+}
+.fortitude-020d.theme-holding  { --topbar-middle:#2b3041; --topbar-end:#554225; }
+.fortitude-020d.theme-nexora   { --topbar-middle:#29213c; --topbar-end:#52276f; }
+.fortitude-020d.theme-argos    { --topbar-middle:#182d3e; --topbar-end:#15506f; }
+.fortitude-020d.theme-aegis    { --topbar-middle:#342235; --topbar-end:#741b2c; }
+.fortitude-020d.theme-sentinel { --topbar-middle:#302c32; --topbar-end:#544020; }
+.fortitude-020d.theme-asteria  { --topbar-middle:#1b2d43; --topbar-end:#30506c; }
+.fortitude-020d.theme-aurion   { --topbar-middle:#193037; --topbar-end:#20553d; }
+
+/* Ne remplacer NI le background de la sidebar NI sa largeur :
+   retirer uniquement le fin liseré et l'ombre qui créaient une couture. */
+.fortitude-020d .sidebar {
+    border-right: 0;
+    box-shadow: none;
+}
+
+/* Le point de départ correspond au bleu nuit du haut de la sidebar.
+   Le dégradé est horizontal et rejoint progressivement la couleur métier. */
+.fortitude-020d .top {
+    background: linear-gradient(90deg, #141c2b 0%, var(--topbar-middle) 48%, var(--topbar-end) 100%);
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+/* Mobile : la sidebar est masquée par le layout d'origine ; le dégradé reste lisible. */
+@media (max-width: 700px) {
+    .fortitude-020d .top { background: linear-gradient(90deg, #141c2b 0%, var(--topbar-middle) 48%, var(--topbar-end) 100%); }
+}
+
+/* Impression : garder un document blanc, et non un en-tête foncé. */
+@media print {
+    .fortitude-020d .top {
+        background: #fff !important;
+        color: #192736;
+        border-bottom: 1px solid #bbb;
+    }
+}

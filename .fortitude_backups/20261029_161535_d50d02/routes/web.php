@@ -1,0 +1,101 @@
+<?php
+declare(strict_types=1);
+
+use App\Http\Controllers\Auth\ConnexionController;
+use App\Http\Controllers\AvoirController;
+use App\Http\Controllers\ClientController;
+use App\Http\Controllers\EncaissementController;
+use App\Http\Controllers\FactureController;
+use App\Http\Controllers\FournisseurController;
+use App\Http\Controllers\ImportEcrituresController;
+use App\Http\Controllers\RecouvrementController;
+use App\Http\Controllers\RapprochementController;
+use App\Http\Controllers\ReclamationController;
+use App\Http\Controllers\SocieteController;
+use App\Http\Controllers\TableauDeBordController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/connexion', [ConnexionController::class, 'form'])->name('connexion')->middleware('guest');
+Route::post('/connexion', [ConnexionController::class, 'connexion'])->middleware('guest');
+Route::post('/deconnexion', [ConnexionController::class, 'deconnexion'])->name('deconnexion')->middleware('auth');
+
+Route::middleware('auth')->group(function (): void {
+    Route::get('/', TableauDeBordController::class)->name('tableau-de-bord');
+    Route::post('/societe', [SocieteController::class, 'changer'])->name('societe.changer');
+
+    // ROUTES-CLIENTS
+    Route::middleware('throttle:60,1')->group(function (): void {
+        Route::get('/clients', [ClientController::class, 'index'])->name('clients.index');
+        Route::get('/clients/nouveau', [ClientController::class, 'create'])->name('clients.create');
+        Route::post('/clients', [ClientController::class, 'store'])->name('clients.store');
+        Route::get('/clients/importer', [ClientController::class, 'importer'])->name('clients.import');
+        Route::post('/clients/importer', [ClientController::class, 'importerFichier'])
+            ->middleware('throttle:5,1')->name('clients.import.store');
+        Route::get('/clients/{client}', [ClientController::class, 'show'])->name('clients.show');
+        Route::get('/clients/{client}/modifier', [ClientController::class, 'edit'])->name('clients.edit');
+        Route::put('/clients/{client}', [ClientController::class, 'update'])->name('clients.update');
+    });
+
+    // ROUTES-FACTURES
+    Route::middleware('throttle:60,1')->group(function (): void {
+        Route::get('/factures', [FactureController::class, 'index'])->name('factures.index');
+        Route::get('/factures/nouvelle', [FactureController::class, 'create'])->name('factures.create');
+        Route::post('/factures', [FactureController::class, 'store'])->name('factures.store');
+        Route::get('/factures/{facture}', [FactureController::class, 'show'])->name('factures.show');
+        Route::get('/encaissements', [EncaissementController::class, 'index'])->name('encaissements.index');
+        Route::get('/encaissements/nouveau', [EncaissementController::class, 'create'])->name('encaissements.create');
+        Route::post('/encaissements', [EncaissementController::class, 'store'])->name('encaissements.store');
+        Route::get('/factures-a-creer', [EncaissementController::class, 'aCreer'])->name('encaissements.a-creer');
+        Route::get('/avoirs', [AvoirController::class, 'index'])->name('avoirs.index');
+        Route::get('/avoirs/nouveau', [AvoirController::class, 'create'])->name('avoirs.create');
+        Route::post('/avoirs', [AvoirController::class, 'store'])->name('avoirs.store');
+    });
+    // ROUTES-IMPORTS-FINANCIERS
+    Route::middleware('throttle:30,1')->group(function (): void {
+        Route::get('/imports-financiers', [ImportEcrituresController::class, 'index'])->name('imports-financiers.index');
+        Route::post('/imports-financiers/apercu', [ImportEcrituresController::class, 'charger'])
+            ->middleware('throttle:5,1')->name('imports-financiers.charger');
+        Route::get('/imports-financiers/apercu', [ImportEcrituresController::class, 'apercu'])
+            ->name('imports-financiers.apercu');
+        Route::post('/imports-financiers/confirmer', [ImportEcrituresController::class, 'confirmer'])
+            ->middleware('throttle:3,1')->name('imports-financiers.confirmer');
+    });
+
+    // ROUTES-RAPPROCHEMENT
+    Route::middleware('throttle:30,1')->group(function (): void {
+        Route::get('/rapprochement', [RapprochementController::class, 'index'])->name('rapprochement.index');
+        Route::post('/rapprochement/comparer', [RapprochementController::class, 'comparer'])->name('rapprochement.comparer');
+    });
+
+    // ROUTES-FOURNISSEURS (LIVRAISON-007)
+    Route::middleware('throttle:60,1')->group(function (): void {
+        Route::get('/fournisseurs', [FournisseurController::class, 'index'])->name('fournisseurs.index');
+        Route::get('/fournisseurs/nouvelle', [FournisseurController::class, 'create'])->name('fournisseurs.create');
+        Route::post('/fournisseurs', [FournisseurController::class, 'store'])->name('fournisseurs.store');
+        Route::get('/fournisseurs/{factureFournisseur}', [FournisseurController::class, 'show'])->name('fournisseurs.show');
+        Route::post('/fournisseurs/{factureFournisseur}/paiements', [FournisseurController::class, 'payer'])
+            ->middleware('throttle:10,1')->name('fournisseurs.payer');
+    });
+
+    // ROUTES-RECLAMATIONS (LIVRAISON-008)
+    Route::middleware('throttle:60,1')->group(function (): void {
+        Route::get('/reclamations', [ReclamationController::class, 'index'])->name('reclamations.index');
+        Route::get('/reclamations/nouvelle', [ReclamationController::class, 'create'])->name('reclamations.create');
+        Route::post('/reclamations', [ReclamationController::class, 'store'])
+            ->middleware('throttle:10,1')->name('reclamations.store');
+        Route::get('/reclamations/{reclamation}', [ReclamationController::class, 'show'])->name('reclamations.show');
+        Route::put('/reclamations/{reclamation}/statut', [ReclamationController::class, 'changerStatut'])
+            ->middleware('throttle:20,1')->name('reclamations.statut');
+        Route::post('/reclamations/{reclamation}/echanges', [ReclamationController::class, 'ajouterEchange'])
+            ->middleware('throttle:20,1')->name('reclamations.echanges.store');
+    });
+
+    // ROUTES-RECOUVREMENT
+    Route::middleware('throttle:60,1')->group(function (): void {
+        Route::get('/recouvrement', [RecouvrementController::class, 'index'])->name('recouvrement.index');
+        Route::get('/recouvrement/rapport', [RecouvrementController::class, 'rapport'])->name('recouvrement.rapport');
+        Route::get('/recouvrement/{client}', [RecouvrementController::class, 'show'])->name('recouvrement.show');
+        Route::put('/recouvrement/{client}/dossier', [RecouvrementController::class, 'enregistrerDossier'])->name('recouvrement.dossier');
+        Route::post('/recouvrement/{client}/actions', [RecouvrementController::class, 'enregistrerAction'])->name('recouvrement.actions.store');
+    });
+});

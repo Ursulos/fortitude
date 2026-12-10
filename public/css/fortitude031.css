@@ -1,0 +1,6 @@
+/* Rondes et incidents (Sentinel) — complète fortitude028.css et fortitude030.css. */
+.x31-res-ok{background:#e8f5ec;border-color:#b9dcc4}.x31-res-anomalie{background:#fdecec;border-color:#f0bcbc}.x31-res-non_visite{background:#fff4e0;border-color:#f1d49a}
+.x31-grav-mineure{background:#eef3fb;border-color:#c3d3ee}.x31-grav-majeure{background:#fff4e0;border-color:#f1d49a}.x31-grav-critique{background:#fdecec;border-color:#e08a8a;font-weight:700}
+.x31-complete{background:#e8f5ec;border-color:#b9dcc4}.x31-incomplete{background:#fff4e0;border-color:#f1d49a}
+.x31-historique{white-space:pre-wrap;background:#f7f9fb;border:1px solid #e1e5e9;border-radius:6px;padding:8px}
+.x31-taux{font-weight:700}.x31-taux-bas{color:#a32a2a}.x31-taux-moyen{color:#9a6200}.x31-taux-bon{color:#1f6b3b}

@@ -1,0 +1,3 @@
+code;nom;agence_code;telephone;email;observations;actif
+TEST100;Client Test Aegis;;0340000000;;;1
+TEST101;Client Test Inactif;;;;;0

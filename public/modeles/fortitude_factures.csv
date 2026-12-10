@@ -1,0 +1,2 @@
+numero;date_facture;code_client;montant_ht;tva;delai_jours;origine;type_service;periode_facturee;observations
+EX-FACT-2026-001;2026-10-01;AEG9001;100000.00;20000.00;30;facture;Surveillance;2026-10;Exemple fictif

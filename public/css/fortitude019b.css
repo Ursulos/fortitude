@@ -1,0 +1,78 @@
+/* Livraison 019-B : thème de la société active, icônes vectorielles locales.
+   Contraste, lisibilité et confort de navigation priment sur les effets décoratifs. */
+.fortitude-019b{
+    --accent:var(--brand-accent);
+    --ink:#23313b;
+    --paper:#f7f8fa;
+    font-family:Inter,"Segoe UI",Arial,sans-serif;
+}
+.fortitude-019b .shell{background:var(--paper)}
+.fortitude-019b .sidebar{
+    background:linear-gradient(175deg,#141c2b 0%,var(--brand-ink) 96%);
+    border-right:1px solid rgba(255,255,255,.10);
+    width:254px; box-shadow:5px 0 25px rgba(20,30,46,.06)
+}
+.fortitude-019b .brand-019b{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;padding:3px 10px 17px}
+.fortitude-019b .brand-emblem-019b{display:grid;place-items:center;width:43px;height:43px;min-width:43px;border:1px solid #e3bf77;border-radius:11px;color:#e8c987;font-weight:900;font-size:25px;letter-spacing:-2px;background:#e8c9871a;box-shadow:0 0 0 3px #ffffff08}
+.fortitude-019b .brand-word-019b{font-weight:800;letter-spacing:.13em;font-size:15px;line-height:1.25}
+.fortitude-019b .brand-word-019b small{display:block;font-weight:500;font-size:10px;color:#d0c09c;letter-spacing:.16em;margin-top:4px}
+.fortitude-019b .societe-chip-019b{display:flex;align-items:center;gap:11px;background:#ffffff12;border:1px solid #ffffff20;border-radius:12px;padding:12px;margin:0 9px 12px;box-shadow:0 8px 18px #080e1b16}
+.fortitude-019b .societe-emblem-019b{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:var(--brand-accent);font-weight:800;color:#fff;font-size:14px}
+.fortitude-019b .societe-chip-019b strong{color:#fff;display:block;font-size:12px;letter-spacing:.01em;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.fortitude-019b .societe-chip-019b small{font-size:10px;line-height:1.4;display:block;color:#ccd7e4;margin-top:3px}
+.fortitude-019b .sidebar nav.nav-019{margin-top:12px}
+.fortitude-019b .icon-019b{width:17px;height:17px;flex:0 0 17px;display:inline-block;vertical-align:middle;color:currentColor;stroke:currentColor;fill:none}
+.fortitude-019b .sidebar .nav-home-019,
+.fortitude-019b .sidebar .nav-group-019 summary{
+    display:flex;align-items:center;gap:12px;min-height:43px;border-radius:9px;
+    padding:11px 14px;color:#dbe3ee;font-weight:600;letter-spacing:.005em;
+}
+.fortitude-019b .sidebar .nav-home-019 .icon-019b,
+.fortitude-019b .sidebar .nav-group-019 summary .icon-019b{color:#b4c2d3}
+.fortitude-019b .sidebar .nav-links-019{padding-left:14px;padding-bottom:8px;gap:3px}
+.fortitude-019b .sidebar .nav-links-019 a{display:flex;gap:11px;align-items:center;border-radius:8px;padding:9px 10px;font-size:12.5px;color:#d3dce7;line-height:1.45}
+.fortitude-019b .sidebar .nav-links-019 a .icon-019b{width:15px;height:15px;flex-basis:15px;color:#98aabc}
+.fortitude-019b .sidebar .nav-home-019:hover,
+.fortitude-019b .sidebar .nav-group-019 summary:hover,
+.fortitude-019b .sidebar .nav-links-019 a:hover{background:#ffffff16;color:#fff}
+.fortitude-019b .sidebar [aria-current="page"]{background:var(--brand-accent)!important;border-left:0!important;color:#fff!important;box-shadow:0 5px 14px #0002}
+.fortitude-019b .sidebar [aria-current="page"] .icon-019b{color:#fff!important}
+.fortitude-019b .sidebar .nav-group-019 summary::after{content:'+';right:14px;color:#b6c7d5}
+.fortitude-019b .sidebar .nav-group-019[open] summary::after{content:'−'}
+.fortitude-019b .top{border-top:3px solid var(--brand-accent);box-shadow:0 2px 12px rgba(19,32,48,.04);padding:15px 26px;gap:20px}
+.fortitude-019b .top-intro-019b{display:grid;gap:3px}
+.fortitude-019b .top-intro-019b strong{font-size:16px;color:#23313b;font-weight:750}
+.fortitude-019b .top-label-019b{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#6c7a88;font-weight:750}
+.fortitude-019b .top .actions{align-items:center}
+.fortitude-019b .top .actions select{min-height:42px;border-radius:9px;max-width:230px}
+.fortitude-019b .logout-019b{display:flex;gap:8px;align-items:center;border-radius:9px;min-height:42px;background:#fff}
+.fortitude-019b main{padding-top:30px}
+.fortitude-019b h1{font-weight:780;letter-spacing:-.04em}
+.fortitude-019b h1::after{content:'';display:block;height:3px;width:46px;border-radius:2px;background:var(--brand-accent);margin-top:12px}
+.fortitude-019b a{color:var(--brand-accent)}
+.fortitude-019b .sidebar a,.fortitude-019b .brand-019b{color:#dfe7ef}
+.fortitude-019b button.primary,.fortitude-019b a.primary,.fortitude-019b .button-link.primary{background:var(--brand-accent);color:#fff;border-color:var(--brand-accent)}
+.fortitude-019b .metrics article{border-radius:13px;border-top:3px solid var(--brand-accent);box-shadow:0 5px 22px rgba(24,36,54,.035)}
+.fortitude-019b .table-scroll{border-radius:12px;box-shadow:0 4px 20px rgba(20,30,50,.025)}
+.fortitude-019b th{background:var(--brand-soft);color:#23313b}
+.fortitude-019b :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--brand-accent);outline-offset:2px}
+.fortitude-019b .mobile-all-019 summary{background:var(--brand-ink);border-color:var(--brand-accent)}
+.fortitude-019b .mobile-all-019 nav{border-radius:12px}
+.fortitude-019b .mobile-all-019 nav a{display:flex;align-items:center;gap:9px}
+.fortitude-019b .mobile-all-019 nav [aria-current="page"]{border-left:3px solid var(--brand-accent);background:var(--brand-soft);color:var(--brand-ink)!important}
+.fortitude-019b .mobile-all-019 nav .nav-group-019 summary{display:flex;align-items:center;gap:9px}
+.fortitude-019b .mobile-nav .icon-019b{width:16px;height:16px;margin-right:2px}
+@media(max-width:850px){.fortitude-019b .top{flex-wrap:wrap}.fortitude-019b .top .actions{width:100%;justify-content:space-between}}
+@media(max-width:700px){
+  .fortitude-019b .top{padding:12px 14px;gap:10px}
+  .fortitude-019b .top-intro-019b strong{font-size:14px}
+  .fortitude-019b .top .actions select{max-width:170px}
+  .fortitude-019b .mobile-nav a{display:grid;place-items:center;gap:2px;font-size:11px}
+  .fortitude-019b .mobile-nav .icon-019b{margin:0}
+  .fortitude-019b .mobile-all-019 nav .nav-home-019{display:flex;gap:9px;align-items:center}
+  .fortitude-019b .mobile-all-019 nav .nav-links-019{display:grid}
+  .fortitude-019b main{padding-top:20px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .fortitude-019b .sidebar a,.fortitude-019b .sidebar summary,.fortitude-019b button{transition:background-color .16s ease,color .16s ease,box-shadow .16s ease}
+}

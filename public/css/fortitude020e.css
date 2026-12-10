@@ -1,0 +1,84 @@
+/* Fortitude 020-E — même dégradé pour la sidebar et la barre d'en-tête.
+   Le fond est ancré aux coordonnées du viewport : l'image du dégradé se prolonge
+   sans rupture à la jonction des deux éléments. CSS uniquement, sans JS/CDN.
+   Aegis : rouge primaire PUR #FF0000 aux trois autres coins, bleu nuit en haut à droite.
+   Autres sociétés : même construction avec l'accent de marque respectif. */
+
+.fortitude-020d {
+    --chrome-edge: var(--brand-accent);
+    --chrome-navy: #141c2b; /* bleu foncé d'origine de la sidebar 019-B */
+    --chrome-base: var(--brand-ink);
+    --chrome-gradient:
+       radial-gradient(ellipse 35vw 44vh at 0% 0%, var(--chrome-edge) 0%, transparent 100%),
+       radial-gradient(ellipse 43vw 52vh at 0% 100%, var(--chrome-edge) 0%, transparent 100%),
+       radial-gradient(ellipse 46vw 43vh at 100% 100%, var(--chrome-edge) 0%, transparent 100%),
+       radial-gradient(ellipse 48vw 58vh at 100% 0%, var(--chrome-navy) 0%, var(--chrome-navy) 23%, transparent 100%),
+       linear-gradient(125deg, var(--chrome-edge) 0%, var(--chrome-base) 58%, var(--chrome-navy) 100%);
+}
+
+/* Rouge 100 % aux extrémités pour Aegis ; pas de teinte approximative. */
+.fortitude-020d.theme-aegis { --chrome-edge: #FF0000; }
+
+/* Les deux zones partagent EXACTEMENT le même fond et la même géométrie.
+   background-attachment: fixed évite le redémarrage du dégradé à la jonction. */
+.fortitude-020d .sidebar,
+.fortitude-020d .top {
+    background-color: var(--chrome-base);
+    background-image: var(--chrome-gradient);
+    background-repeat: no-repeat;
+    background-size: 100vw 100vh;
+    background-position: 0 0;
+    background-attachment: fixed;
+}
+
+/* Élimine les filets séparateurs anciens et conserve une jonction continue. */
+.fortitude-020d .sidebar {
+    border-right: 0;
+    box-shadow: none;
+}
+.fortitude-020d .top {
+    border-top: 0;
+    border-bottom: 1px solid rgba(255,255,255,.13);
+    box-shadow: none;
+}
+
+/* Lisibilité des contrôles et menus sur un rouge vif, sans ternir les coins. */
+.fortitude-020d .sidebar .societe-chip-019b {
+    background: rgba(13,22,38,.58);
+    border-color: rgba(255,255,255,.24);
+}
+.fortitude-020d .sidebar .nav-019 { text-shadow: 0 1px 2px rgba(13,22,38,.7); }
+.fortitude-020d .top .top-intro-wrap-019c {
+    background: rgba(13,22,38,.52);
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+.fortitude-020d .top .societe-select-wrap-019c {
+    background: rgba(13,22,38,.84);
+    border-color: rgba(255,255,255,.24);
+}
+.fortitude-020d .top .logout-019b {
+    background: rgba(13,22,38,.58);
+    border-color: rgba(255,255,255,.24);
+}
+.fortitude-020d .top .top-label-019b,
+.fortitude-020d .top .logout-019b .icon-019b { color: #e0e7f0; }
+
+/* Sur mobile, la sidebar est masquée. Le dégradé garde son sens et son angle. */
+@media (max-width: 700px) {
+    .fortitude-020d .top {
+        background-size: 100vw 100vh;
+        background-position: 0 0;
+    }
+    .fortitude-020d .top .top-intro-wrap-019c { padding: 8px 10px; }
+}
+
+/* L'impression reste sur papier blanc, même avec la feuille 020-E chargée en dernier. */
+@media print {
+    .fortitude-020d .top {
+        background: #fff !important;
+        background-image: none !important;
+        color: #192736;
+        border-bottom: 1px solid #bbb;
+    }
+}
