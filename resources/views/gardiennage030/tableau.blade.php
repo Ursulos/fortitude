@@ -18,6 +18,8 @@
             <a class="x28-bouton" href="{{ route('operations.garde.agents') }}">Agents</a>
             <a class="x28-bouton" href="{{ route('operations.garde.postes') }}">Postes de garde</a>
             <a class="x28-bouton" href="{{ route('operations.garde.rapport') }}">Heures prestées</a>
+            <a class="x28-bouton" href="{{ route('operations.garde.vehicules') }}">Véhicules</a>
+            <a class="x28-bouton" href="{{ route('operations.garde.sorties') }}">Sorties</a>
         </p>
     </div>
     <section class="x28-panel">
@@ -37,6 +39,17 @@
             <div><span>Taux de réalisation</span><strong class="x31-taux {{ $classeTaux($r['taux']) }}">{{ $r['taux'] === null ? '—' : number_format($r['taux'], 1, ',', ' ').' %' }}</strong><small>{{ $r['completes'] }} complète(s) sur {{ $r['attendues'] }} attendue(s)</small></div>
             <div><span>Rondes incomplètes</span><strong class="{{ $r['incompletes'] > 0 ? 'x30-note-alerte' : '' }}">{{ $r['incompletes'] }}</strong></div>
             <div><span>Anomalies relevées</span><strong class="{{ $r['anomalies'] > 0 ? 'x30-alerte' : '' }}">{{ $r['anomalies'] }}</strong><small><a href="{{ route('operations.garde.executions', ['anomalies' => 1]) }}">voir les rondes concernées</a></small></div>
+        </div>
+    </section>
+    @php $f33 = app(\App\Services\VehiculesGarde033::class)->indicateurs(); @endphp
+    <section class="x28-panel">
+        <h2>Véhicules</h2>
+        <div class="x28-kpis">
+            <div><span>Véhicules (hors retirés)</span><strong>{{ $f33['total'] }}</strong></div>
+            <div><span>En sortie</span><strong>{{ $f33['en_mission'] }}</strong></div>
+            <div><span>En maintenance</span><strong class="{{ $f33['maintenance'] > 0 ? 'x30-note-alerte' : '' }}">{{ $f33['maintenance'] }}</strong></div>
+            <div><span>Échéances à traiter</span><strong class="{{ $f33['alertes'] > 0 ? 'x30-alerte' : '' }}">{{ $f33['alertes'] }}</strong><small><a href="{{ route('operations.garde.vehicules') }}">assurance, visite technique, entretien</a></small></div>
+            <div><span>Kilomètres ce mois</span><strong>{{ number_format($f33['km_mois'], 0, ',', ' ') }} km</strong></div>
         </div>
     </section>
     <section class="x28-panel">

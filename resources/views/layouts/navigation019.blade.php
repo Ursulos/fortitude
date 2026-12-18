@@ -3,12 +3,15 @@
 <a class="nav-home-019" href="{{ route('direction021l.index') }}" @if(request()->routeIs('direction021l.index')) aria-current="page" @endif>@include('layouts.icon019b', ['name' => 'chart'])<span>Pilotage de direction</span></a>
 @endif
 @if(\App\Support\AccesHolding::voir(auth()->user()))
-    <details class="nav-group-019" @if(request()->routeIs('holding.*', 'groupe017.*', 'direction021l.groupe', 'refact023.*', 'mandats024.*', 'pipeline025.*')) open @endif>
+    <details class="nav-group-019" @if(request()->routeIs('holding.*', 'groupe017.*', 'groupe032.*', 'direction021l.groupe', 'refact023.*', 'mandats024.*', 'pipeline025.*')) open @endif>
         <summary>@include('layouts.icon019b', ['name' => 'group'])<span>Holding et gouvernance</span></summary>
         <div class="nav-links-019">
             <a href="{{ route('direction021l.groupe') }}" @if(request()->routeIs('direction021l.groupe')) aria-current="page" @endif>@include('layouts.icon019b', ['name' => 'chart'])<span>Comparatif de direction</span></a>
             <a href="{{ route('holding.index') }}" @if(request()->routeIs('holding.*')) aria-current="page" @endif>@include('layouts.icon019b', ['name' => 'group'])<span>Vue Holding</span></a>
             <a href="{{ route('groupe017.index') }}" @if(request()->routeIs('groupe017.*')) aria-current="page" @endif>@include('layouts.icon019b', ['name' => 'shield'])<span>Gouvernance groupe</span></a>
+            @if((string)(auth()->user()->acces_groupe ?? '') === 'complet')
+                <a href="{{ route('groupe032.utilisateurs') }}" @if(request()->routeIs('groupe032.*')) aria-current="page" @endif>@include('layouts.icon019b', ['name' => 'group'])<span>Utilisateurs</span></a>
+            @endif
             @if(\App\Support\AccesRefacturation023::consulter(auth()->user()))
                 <a href="{{ route('refact023.index') }}" @if(request()->routeIs('refact023.*')) aria-current="page" @endif>@include('layouts.icon019b', ['name' => 'group'])<span>Refacturation interne</span></a>
             @endif
@@ -145,6 +148,7 @@
             @if(\App\Support\ModulesSocietes022::autorise(auth()->user(), 'operations')) <a href="{{ route('operations.planning.index') }}" @if(request()->routeIs('operations.planning.*')) aria-current="page" @endif>@include('layouts.icon019b', ['name' => 'wrench'])<span>Planning techniciens</span></a> @endif
             @if(\App\Support\ModulesSocietes022::autorise(auth()->user(), 'operations')) <a href="{{ route('operations.tableau.index') }}" @if(request()->routeIs('operations.tableau.*', 'operations.sla.*')) aria-current="page" @endif>@include('layouts.icon019b', ['name' => 'chart'])<span>Tableau de bord exploitation</span></a> @endif
             @if(\App\Support\ModulesSocietes022::autorise(auth()->user(), 'operations') && \App\Support\AccesGardiennage030::voir(auth()->user())) <a href="{{ route('operations.garde.index') }}" @if(request()->routeIs('operations.garde.*')) aria-current="page" @endif>@include('layouts.icon019b', ['name' => 'wrench'])<span>Gardiennage (Sentinel)</span></a> @endif
+            @if(\App\Support\ModulesSocietes022::autorise(auth()->user(), 'operations') && \App\Support\AccesAlarmes035::voir(auth()->user())) <a href="{{ route('operations.alarmes.index') }}" @if(request()->routeIs('operations.alarmes.*')) aria-current="page" @endif>@include('layouts.icon019b', ['name' => 'shield'])<span>Télésurveillance (Aegis)</span></a> @endif
             @endcan
             @can('viewAny', \App\Models\Reclamation::class)
                 @if(\App\Support\ModulesSocietes022::autorise(auth()->user(), 'operations')) <a href="{{ route('reclamations.index') }}" @if(request()->routeIs('reclamations.*')) aria-current="page" @endif>@include('layouts.icon019b', ['name' => 'alert'])<span>Réclamations clients</span></a> @endif
@@ -152,6 +156,16 @@
         </div>
     </details>
     @endif
+@endif
+@if(\App\Support\AccesRh034::voir(auth()->user()))
+    <details class="nav-group-019" @if(request()->routeIs('rh.*')) open @endif>
+        <summary>@include('layouts.icon019b', ['name' => 'clients'])<span>Ressources humaines</span></summary>
+        <div class="nav-links-019">
+            <a href="{{ route('rh.index') }}" @if(request()->routeIs('rh.index')) aria-current="page" @endif>@include('layouts.icon019b', ['name' => 'dashboard'])<span>Tableau RH</span></a>
+            <a href="{{ route('rh.salaries') }}" @if(request()->routeIs('rh.salaries*')) aria-current="page" @endif>@include('layouts.icon019b', ['name' => 'clients'])<span>Dossiers du personnel</span></a>
+            <a href="{{ route('rh.conges') }}" @if(request()->routeIs('rh.conges*')) aria-current="page" @endif>@include('layouts.icon019b', ['name' => 'tasks'])<span>Congés</span></a>
+        </div>
+    </details>
 @endif
 @can('viewAny', \App\Models\TacheOperationnelle::class)
     @if(\App\Support\ModulesSocietes022::autorise(auth()->user(), 'travail'))

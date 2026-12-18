@@ -67,6 +67,7 @@
                         @endforeach
                     </select>
                 </form>
+                <a class="button-link" href="{{ route('compte032.mot-de-passe') }}">Mon mot de passe</a>
                 <form method="post" action="{{ route('deconnexion') }}">
                     @csrf
                     <button type="submit" class="logout-019b">

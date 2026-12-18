@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="{{ asset('css/fortitude031.css') }}">
 <main class="x28-page">
     <div class="x28-entete"><h1>Main courante — incidents</h1>
-        <p class="x28-actions"><a class="x28-bouton" href="{{ route('operations.garde.rondes') }}">Rondes</a> <a class="x28-bouton" href="{{ route('operations.garde.index') }}">Gardiennage</a></p></div>
+        <p class="x28-actions"><a class="x28-bouton" href="{{ route('operations.garde.rondes') }}">Rondes</a> <a class="x28-bouton" href="{{ route('operations.garde.incidents.export', request()->except('page')) }}">Exporter (CSV)</a> <a class="x28-bouton" href="{{ route('operations.garde.index') }}">Gardiennage</a></p></div>
     <p class="x28-note">Décrivez les faits de façon factuelle. Ne saisissez ni donnée de santé, ni identité de tiers, ni mot de passe ou code d’accès.</p>
     @if(session('succes'))<p role="status" class="x28-ok">{{ session('succes') }}</p>@endif
     @if($errors->any())<div role="alert" class="x28-err">@foreach($errors->all() as $e)<p>{{ $e }}</p>@endforeach</div>@endif

@@ -20,7 +20,7 @@ final class AccesMfa
         return DB::table('user_societes')
             ->where('user_id', $user->id)
             ->where(static function ($q) use ($mandats): void {
-                $q->whereIn('role', ['direction', 'comptable']);
+                $q->whereIn('role', ['direction', 'comptable', 'juridique']); // 034 : le rôle juridique (RH) accède aux dossiers du personnel
                 if ($mandats) {
                     $q->orWhereNotNull('mandat_id');
                 }
