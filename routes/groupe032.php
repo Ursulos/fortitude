@@ -9,7 +9,7 @@ use App\Http\Middleware\VerifierModuleSociete022;
 use Illuminate\Support\Facades\Route;
 
 // Chargé par Groupe032ServiceProvider avec le groupe « web ».
-Route::middleware(['auth', VerifierMfaFortitude::class, LectureGroupeSeulement::class, VerifierModuleSociete022::class, 'throttle:30,1'])
+Route::middleware(['auth', VerifierMfaFortitude::class, LectureGroupeSeulement::class, VerifierModuleSociete022::class, 'throttle:30,1,groupe032'])
     ->prefix('groupe/utilisateurs')->name('groupe032.')->group(function (): void {
         Route::get('/', [Utilisateurs::class, 'index'])->name('utilisateurs');
         Route::post('/', [Utilisateurs::class, 'store'])->name('utilisateurs.store');
@@ -18,7 +18,7 @@ Route::middleware(['auth', VerifierMfaFortitude::class, LectureGroupeSeulement::
     });
 
 // Changement de son propre mot de passe : accessible aussi aux comptes « lecture groupe » (pas de LectureGroupeSeulement).
-Route::middleware(['auth', VerifierMfaFortitude::class, 'throttle:10,1'])
+Route::middleware(['auth', VerifierMfaFortitude::class, 'throttle:10,1,mdp032'])
     ->prefix('compte/mot-de-passe')->name('compte032.')->group(function (): void {
         Route::get('/', [MotDePasse::class, 'form'])->name('mot-de-passe');
         Route::put('/', [MotDePasse::class, 'maj'])->name('mot-de-passe.maj');

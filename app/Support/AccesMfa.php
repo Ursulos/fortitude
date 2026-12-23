@@ -8,8 +8,21 @@ use Illuminate\Support\Facades\DB;
 
 final class AccesMfa
 {
+    /**
+     * 038 : exception de commodité réservée aux comptes de test (domaine @fortitude.test), uniquement en environnement local ou de test
+     * et seulement si FORTITUDE_TEST_SANS_MFA=true. Jamais appliquée en production ni à un compte réel.
+     */
+    private static function compteDeTest(User $user): bool
+    {
+        return (bool) config('fortitude.test_sans_mfa', false) && app()->environment('local', 'testing')
+            && str_ends_with(mb_strtolower((string) $user->email), '@'.config('fortitude.domaine_test', 'fortitude.test'));
+    }
+
     public static function requis(User $user): bool
     {
+        if (self::compteDeTest($user)) {
+            return false;
+        }
         if (in_array((string) $user->acces_groupe, ['complet', 'lecture'], true)) {
             return true;
         }

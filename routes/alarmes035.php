@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Route;
 
 // Chargé par Alarmes035ServiceProvider avec le groupe « web ». Préfixe de nom « operations. » : module « Service et opérations » (022).
 // Droits fins : AccesAlarmes035.
-Route::middleware(['auth', VerifierMfaFortitude::class, LectureGroupeSeulement::class, VerifierModuleSociete022::class, 'throttle:120,1'])
+Route::middleware(['auth', VerifierMfaFortitude::class, LectureGroupeSeulement::class, VerifierModuleSociete022::class, 'throttle:120,1,alarmes035'])
     ->prefix('operations/alarmes')->name('operations.alarmes.')->group(function (): void {
         Route::get('/', [Tableau::class, 'index'])->name('index');
         Route::get('/historique', [Alarmes::class, 'historique'])->name('historique');
@@ -24,8 +24,8 @@ Route::middleware(['auth', VerifierMfaFortitude::class, LectureGroupeSeulement::
         Route::get('/abonnes/{abonne}', [Abonnes::class, 'show'])->whereNumber('abonne')->name('abonnes.show');
         Route::put('/abonnes/{abonne}', [Abonnes::class, 'update'])->whereNumber('abonne')->name('abonnes.update');
         Route::post('/abonnes/{abonne}/statut', [Abonnes::class, 'statut'])->whereNumber('abonne')->name('abonnes.statut');
-        Route::post('/abonnes/{abonne}/mot-de-passe', [Abonnes::class, 'definirMotDePasse'])->whereNumber('abonne')->middleware('throttle:10,1')->name('abonnes.mot-de-passe');
-        Route::post('/abonnes/{abonne}/mot-de-passe/afficher', [Abonnes::class, 'afficherMotDePasse'])->whereNumber('abonne')->middleware('throttle:20,1')->name('abonnes.mot-de-passe.afficher');
+        Route::post('/abonnes/{abonne}/mot-de-passe', [Abonnes::class, 'definirMotDePasse'])->whereNumber('abonne')->middleware('throttle:10,1,mdp035')->name('abonnes.mot-de-passe');
+        Route::post('/abonnes/{abonne}/mot-de-passe/afficher', [Abonnes::class, 'afficherMotDePasse'])->whereNumber('abonne')->middleware('throttle:20,1,mdp035afficher')->name('abonnes.mot-de-passe.afficher');
         Route::post('/abonnes/{abonne}/contacts', [Abonnes::class, 'ajouterContact'])->whereNumber('abonne')->name('abonnes.contacts.store');
         Route::post('/abonnes/{abonne}/contacts/{contact}/etat', [Abonnes::class, 'etatContact'])->whereNumber(['abonne', 'contact'])->name('abonnes.contacts.etat');
 

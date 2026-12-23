@@ -10,7 +10,7 @@ use App\Http\Middleware\VerifierModuleSociete022;
 use Illuminate\Support\Facades\Route;
 
 // Chargé par Gardiennage030ServiceProvider avec le groupe « web ». Mêmes protections et mêmes droits fins (AccesGardiennage030) que 030 et 031.
-Route::middleware(['auth', VerifierMfaFortitude::class, LectureGroupeSeulement::class, VerifierModuleSociete022::class, 'throttle:60,1'])
+Route::middleware(['auth', VerifierMfaFortitude::class, LectureGroupeSeulement::class, VerifierModuleSociete022::class, 'throttle:60,1,garde033'])
     ->prefix('operations/garde')->name('operations.garde.')->group(function (): void {
         Route::get('/vehicules', [Vehicules::class, 'index'])->name('vehicules');
         Route::get('/vehicules/nouveau', [Vehicules::class, 'create'])->name('vehicules.create');
@@ -24,5 +24,5 @@ Route::middleware(['auth', VerifierMfaFortitude::class, LectureGroupeSeulement::
         Route::post('/sorties/{sortie}/terminer', [Sorties::class, 'terminer'])->whereNumber('sortie')->name('sorties.terminer');
         Route::post('/sorties/{sortie}/annuler', [Sorties::class, 'annuler'])->whereNumber('sortie')->name('sorties.annuler');
 
-        Route::get('/incidents-export', Export::class)->middleware('throttle:10,1')->name('incidents.export');
+        Route::get('/incidents-export', Export::class)->middleware('throttle:10,1,export033')->name('incidents.export');
     });

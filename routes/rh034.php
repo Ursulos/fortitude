@@ -10,7 +10,7 @@ use App\Http\Middleware\VerifierModuleSociete022;
 use Illuminate\Support\Facades\Route;
 
 // Chargé par Rh034ServiceProvider avec le groupe « web ». Droits fins : AccesRh034 (membres directs uniquement, jamais par mandat).
-Route::middleware(['auth', VerifierMfaFortitude::class, LectureGroupeSeulement::class, VerifierModuleSociete022::class, 'throttle:60,1'])
+Route::middleware(['auth', VerifierMfaFortitude::class, LectureGroupeSeulement::class, VerifierModuleSociete022::class, 'throttle:60,1,rh034'])
     ->prefix('rh')->name('rh.')->group(function (): void {
         Route::get('/', [Tableau::class, 'index'])->name('index');
 

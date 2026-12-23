@@ -167,6 +167,9 @@
         </div>
     </details>
 @endif
+@if(\App\Support\AccesAchats038::voir(auth()->user()))
+    <a href="{{ route('achats.index') }}" @if(request()->routeIs('achats.*')) aria-current="page" @endif>@include('layouts.icon019b', ['name' => 'receipt'])<span>Demandes d’achat</span></a>
+@endif
 @can('viewAny', \App\Models\TacheOperationnelle::class)
     @if(\App\Support\ModulesSocietes022::autorise(auth()->user(), 'travail'))
     <details class="nav-group-019" @if(request()->routeIs('travail018.*')) open @endif>
