@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+    bootstrap="vendor/autoload.php" colors="true">
+    <testsuites><testsuite name="Fortitude 039 — Notifications">
+        <file>tests/Feature/Notifications039FeatureTest.php</file>
+    </testsuite></testsuites>
+    <php>
+        <env name="APP_ENV" value="testing" force="true"/>
+        <env name="DB_CONNECTION" value="mysql" force="true"/>
+        <env name="DB_DATABASE" value="fortitude_test" force="true"/>
+        <env name="DB_PORT" value="3307" force="true"/>
+        <env name="DB_USERNAME" value="fortitude_test_user" force="true"/>
+    </php>
+</phpunit>

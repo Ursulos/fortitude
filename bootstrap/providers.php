@@ -13,4 +13,5 @@ return array_values(array_filter([
     \App\Providers\Apporteurs036ServiceProvider::class,
     \App\Providers\Interventions037ServiceProvider::class,
     \App\Providers\Achats038ServiceProvider::class,
+    \App\Providers\Notifications039ServiceProvider::class,
 ], static fn (string $classe): bool => class_exists($classe)));

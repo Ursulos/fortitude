@@ -67,6 +67,7 @@
                         @endforeach
                     </select>
                 </form>
+                @include('notifications039.cloche')
                 <a class="button-link" href="{{ route('compte032.mot-de-passe') }}">Mon mot de passe</a>
                 <form method="post" action="{{ route('deconnexion') }}">
                     @csrf

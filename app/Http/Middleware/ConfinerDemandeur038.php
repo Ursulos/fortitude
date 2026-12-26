@@ -20,7 +20,7 @@ final class ConfinerDemandeur038
         if ($user === null || ! AccesAchats038::demandeurLimite($user)) {
             return $next($request);
         }
-        if ($request->routeIs('achats.*', 'mfa.*', 'compte032.*', 'deconnexion', 'connexion')) {
+        if ($request->routeIs('achats.*', 'notifications.*', 'mfa.*', 'compte032.*', 'deconnexion', 'connexion')) {
             return $next($request);
         }
         if ($request->expectsJson()) {
